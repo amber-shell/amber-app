@@ -1,0 +1,126 @@
+/*
+ * AmberShell tokens: all colors, radii, shadows and durations - only from here.
+ * The theme is set by the attribute <html data-theme="dark|light"> (ThemeProvider + a script in layout before the first render).
+ * Rule: amber - only for the main thing on the screen (main amount, main button, current stage).
+ */
+
+:root,
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Surfaces: background -> card -> raised -> input field */
+    --bg: #0A0A0B;
+    --surface: #141416;
+    --surface-2: #1C1C1F;
+    --surface-3: #26262A;
+    --field: #0F0F11;
+    --line: rgba(255, 255, 255, 0.07);
+    --line-strong: rgba(255, 255, 255, 0.12);
+    --overlay: rgba(0, 0, 0, 0.62);
+
+    /* Text: primary, secondary, muted (>= 4.5:1 on a card), decorative */
+    --text: #F5F5F7;
+    --text-2: #C7C7CC;
+    --muted: #9A9AA0;
+    --faint: #6E6E73;
+
+    /* Amber */
+    --amber: #FFAE00;
+    --amber-text: #FFB82E;
+    --amber-soft: rgba(255, 174, 0, 0.12);
+    --amber-line: rgba(255, 174, 0, 0.35);
+    --on-amber: #1A1200;
+    --amber-grad: linear-gradient(180deg, #FFBF33 0%, #FFAE00 55%, #F5A000 100%);
+    --amber-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    /* Light "from under the edge" of the main card - inside the card, it does not leak out */
+    --hero-glow: radial-gradient(130% 70% at 50% 128%, rgba(255, 128, 0, 0.55) 0%, rgba(255, 128, 0, 0.14) 45%, rgba(255, 128, 0, 0) 70%);
+    --hero-edge: inset 0 -1px 0 rgba(255, 174, 0, 0.55);
+    --track: #2A2A2E;
+
+    /* Status tones: text / background / border */
+    --tone-neutral: #C7C7CC; --tone-neutral-bg: rgba(255, 255, 255, 0.06); --tone-neutral-line: rgba(255, 255, 255, 0.12);
+    --tone-blue: #A9C5FF;    --tone-blue-bg: rgba(138, 180, 255, 0.12);    --tone-blue-line: rgba(138, 180, 255, 0.35);
+    --tone-gold: #FFD666;    --tone-gold-bg: rgba(255, 214, 102, 0.10);    --tone-gold-line: rgba(255, 214, 102, 0.32);
+    --tone-amber: #FFB82E;   --tone-amber-bg: rgba(255, 174, 0, 0.12);     --tone-amber-line: rgba(255, 174, 0, 0.35);
+    --tone-indigo: #B4B8FF;  --tone-indigo-bg: rgba(140, 146, 255, 0.12);  --tone-indigo-line: rgba(140, 146, 255, 0.35);
+    --tone-green: #4ADE9A;   --tone-green-bg: rgba(74, 222, 154, 0.10);    --tone-green-line: rgba(74, 222, 154, 0.32);
+    --tone-teal: #7DD3C0;    --tone-teal-bg: rgba(125, 211, 192, 0.10);    --tone-teal-line: rgba(125, 211, 192, 0.32);
+    --tone-red: #FF8A8A;     --tone-red-bg: rgba(255, 99, 99, 0.12);       --tone-red-line: rgba(255, 99, 99, 0.35);
+    --tone-grey: #8E8E93;    --tone-grey-bg: rgba(255, 255, 255, 0.04);    --tone-grey-line: rgba(255, 255, 255, 0.08);
+    --badge: #FF5A5A;
+
+    --shadow-sheet: 0 -20px 60px rgba(0, 0, 0, 0.5);
+    --skeleton-a: #1C1C1F;
+    --skeleton-b: #26262A;
+
+    /* Colors for the Telegram header and bottom (setHeaderColor / setBackgroundColor) - equal to --bg */
+    --tg-chrome: #0A0A0B;
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+
+    --bg: #F5F4F0;
+    --surface: #FFFFFF;
+    --surface-2: #F0EEE9;
+    --surface-3: #E6E3DC;
+    --field: #FFFFFF;
+    --line: rgba(17, 17, 19, 0.07);
+    --line-strong: rgba(17, 17, 19, 0.12);
+    --overlay: rgba(17, 17, 19, 0.38);
+
+    --text: #111113;
+    --text-2: #3A3A40;
+    --muted: #5E5E66;
+    --faint: #8E8E93;
+
+    --amber: #FFAE00;
+    --amber-text: #8F5600;          /* pure #FFAE00 on white does not pass the contrast check */
+    --amber-soft: rgba(255, 174, 0, 0.16);
+    --amber-line: rgba(230, 150, 0, 0.45);
+    --on-amber: #1A1200;
+    --amber-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    --hero-glow: radial-gradient(130% 75% at 50% 132%, rgba(255, 174, 0, 0.42) 0%, rgba(255, 174, 0, 0.12) 45%, rgba(255, 174, 0, 0) 70%);
+    --hero-edge: inset 0 -1px 0 rgba(255, 174, 0, 0.6), 0 1px 2px rgba(17, 17, 19, 0.04);
+    --track: #E7E4DD;
+
+    --tone-neutral: #4A4A52; --tone-neutral-bg: rgba(17, 17, 19, 0.05); --tone-neutral-line: rgba(17, 17, 19, 0.12);
+    --tone-blue: #1F4FB3;    --tone-blue-bg: rgba(60, 110, 230, 0.10);  --tone-blue-line: rgba(60, 110, 230, 0.32);
+    --tone-gold: #7A5A00;    --tone-gold-bg: rgba(230, 180, 0, 0.14);   --tone-gold-line: rgba(200, 150, 0, 0.40);
+    --tone-amber: #8F5600;   --tone-amber-bg: rgba(255, 174, 0, 0.16);  --tone-amber-line: rgba(230, 150, 0, 0.45);
+    --tone-indigo: #3C3FB0;  --tone-indigo-bg: rgba(90, 96, 230, 0.10); --tone-indigo-line: rgba(90, 96, 230, 0.32);
+    --tone-green: #12784A;   --tone-green-bg: rgba(20, 160, 100, 0.10); --tone-green-line: rgba(20, 160, 100, 0.32);
+    --tone-teal: #1F6E60;    --tone-teal-bg: rgba(30, 140, 120, 0.10);  --tone-teal-line: rgba(30, 140, 120, 0.32);
+    --tone-red: #B42323;     --tone-red-bg: rgba(220, 50, 50, 0.08);    --tone-red-line: rgba(220, 50, 50, 0.30);
+    --tone-grey: #6E6E73;    --tone-grey-bg: rgba(17, 17, 19, 0.04);    --tone-grey-line: rgba(17, 17, 19, 0.08);
+    --badge: #E5484D;
+
+    --shadow-sheet: 0 -16px 40px rgba(17, 17, 19, 0.12);
+    --skeleton-a: #ECEAE4;
+    --skeleton-b: #F6F5F1;
+
+    --tg-chrome: #F5F4F0;
+}
+
+:root {
+    /* Fonts: the --font-inter and --font-geist-mono variables are set by next/font in layout.jsx */
+    --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+    --font-jetbrains: var(--font-sans);   /* legacy alias - the same as the main font */
+
+    --r-xs: 8px;
+    --r-sm: 10px;
+    --r-md: 14px;
+    --r-lg: 18px;
+    --r-xl: 24px;
+    --r-sheet: 28px;
+
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dur-1: 120ms;
+    --dur-2: 200ms;
+    --dur-3: 320ms;
+
+    --nav-h: 76px;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --gutter: 16px;
+}

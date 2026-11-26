@@ -1,0 +1,22 @@
+# UI checks (tests/): deal buttons and hints for every status and role, en/ru dictionaries, the link rule,
+# service rules, the practice deal. Locally: `npm test`.
+# npm ci installs exactly the versions from package-lock.json; package install scripts are disabled (.npmrc).
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm test

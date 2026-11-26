@@ -1,0 +1,24 @@
+# SEC-09: known vulnerabilities in dependencies - on every push and pull request and weekly
+# (a vulnerability can be found in a package we have not touched for a long time). npm audit only reads package-lock.json.
+# A finding turns the job red; updates go in a separate commit and only to a version older than 14 days.
+name: dependency audit
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"   # Monday 06:00 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: npm audit
+        run: npm audit --audit-level=moderate

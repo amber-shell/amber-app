@@ -1,0 +1,127 @@
+/* Screens: home, deal list, feed, deal creation. */
+
+.page-title { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.025em; }
+.section-title { font-size: 17px; font-weight: 600; }
+.section-link { display: inline-flex; align-items: center; gap: 2px; min-height: 32px; font-size: 14px; font-weight: 500; text-decoration: none; color: var(--amber-text); }
+.count-badge {
+    min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--amber); color: var(--on-amber); font-size: 12px; font-weight: 600;
+}
+.ui-icon-tile[data-tone="blue"] { --pill-bg: var(--tone-blue-bg); --pill-fg: var(--tone-blue); }
+
+/* ---------- Home ---------- */
+.home { gap: 18px; }
+.home-brand { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.home-avatar { display: inline-flex; border-radius: 50%; text-decoration: none; }
+/* "In escrow now" card: label, amount and explanation - in a column (inline elements inside) */
+.home-hero { display: flex; flex-direction: column; align-items: flex-start; }
+.home-hero__amount { margin: 6px 0 2px; }
+.ui-card--hero[data-empty] { background: var(--surface); box-shadow: none; }
+.ws-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ws-tile {
+    display: flex; flex-direction: column; gap: 12px;
+    min-height: 108px; padding: 14px;
+    border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+    color: inherit; text-decoration: none;
+    transition: transform var(--dur-1) var(--ease);
+}
+.ws-tile:active { transform: scale(0.98); }
+.ws-tile__count { font-size: 24px; font-weight: 500; }
+.ws-tile__title { font-size: 15px; font-weight: 600; }
+.ws-tile__sub { font-size: 12px; color: var(--muted); }
+.ws-tile__sub.is-urgent { color: var(--tone-red); }
+.first-deal { display: flex; flex-direction: column; gap: 14px; padding: 20px 18px 18px; }
+.first-deal__title { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.02em; }
+
+/* ---------- Deal rows ---------- */
+.attention-row {
+    display: flex; align-items: center; gap: 12px;
+    min-height: 64px; padding: 12px 14px;
+    border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+    color: inherit; text-decoration: none;
+    transition: transform var(--dur-1) var(--ease);
+}
+.attention-row:active { transform: scale(0.99); }
+.attention-row__left { font-size: 13px; color: var(--muted); }
+.attention-row__left.is-urgent { color: var(--tone-red); }
+.deal-row__amount { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none; }
+.deal-row__amount .mono { font-size: 15px; }
+.deal-row__role { font-size: 11px; color: var(--muted); }
+.attn-dot { flex: none; width: 8px; height: 8px; border-radius: 4px; background: var(--amber); box-shadow: 0 0 0 3px var(--amber-soft); }
+
+/* ---------- Feed ---------- */
+.activity-row { align-items: flex-start; }
+.activity-row__dot { flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 4px; background: var(--amber); }
+.activity-row__dot[data-system] { background: var(--faint); }
+.activity-row__text { font-size: 14px; line-height: 20px; color: var(--text-2); }
+.activity-row__text b { color: var(--text); font-weight: 600; }
+.activity-row__time { font-size: 12px; padding-top: 2px; flex: none; }
+
+/* ---------- Deal creation ---------- */
+.create-page { padding-bottom: calc(140px + var(--safe-bottom)); }
+.list-editor__row { display: flex; align-items: center; gap: 8px; }
+.list-editor__row .ui-input { flex: 1; min-width: 0; }
+.list-editor__n { flex: none; width: 20px; font-size: 12px; color: var(--muted); }
+.create-money { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; align-items: start; }
+.amount-input { position: relative; }
+.amount-input__field { padding-right: 64px; font-size: 20px; font-weight: 500; }
+.amount-input__unit { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--muted); pointer-events: none; }
+.prohibited-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.created-box { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+
+/* ---------- Profile and staff screens ---------- */
+.profile-head__name { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.dispute-row {
+    display: flex; flex-direction: column; gap: 8px; padding: 14px;
+    border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+    color: inherit; text-decoration: none; transition: transform var(--dur-1) var(--ease);
+}
+.dispute-row:active { transform: scale(0.99); }
+.dispute-row__title { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.incident { display: flex; flex-direction: column; gap: 10px; }
+.incident[data-severity="critical"] { border-color: var(--tone-red-line); }
+.safety-card[data-paused="true"] { border-color: var(--tone-red-line); }   /* SEC-02: payouts paused */
+/* Control filters: chips in a row, horizontal scroll without a scrollbar on narrow screens */
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+    flex: none; height: 34px; padding: 0 12px; border-radius: 17px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--text-2); font-size: 14px; font-weight: 500; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background-color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease);
+}
+.chip[aria-pressed="true"] { background: var(--surface-3); border-color: var(--line-strong); color: var(--text); }
+.chip[aria-pressed="true"][data-tone="red"] { background: var(--tone-red-bg); border-color: var(--tone-red-line); color: var(--tone-red); }
+.chip[aria-pressed="true"][data-tone="gold"] { background: var(--tone-gold-bg); border-color: var(--tone-gold-line); color: var(--tone-gold); }
+.chip[aria-pressed="true"][data-tone="blue"] { background: var(--tone-blue-bg); border-color: var(--tone-blue-line); color: var(--tone-blue); }
+.chip__count { font-size: 12px; opacity: 0.8; }
+.incident__title { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.incident__deal { font-size: 14px; color: var(--amber-text); text-decoration: none; overflow-wrap: anywhere; }
+.kv { display: flex; flex-direction: column; border-radius: var(--r-md); background: var(--surface-2); overflow: hidden; }
+.kv__row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; font-size: 13px; border-bottom: 1px solid var(--line); }
+.kv__row:last-child { border-bottom: 0; }
+.kv__k { color: var(--muted); flex: none; }
+.kv__v { color: var(--text); text-align: right; overflow-wrap: anywhere; min-width: 0; }
+
+/* ---------- Wallet ---------- */
+.wallet-row { display: flex; align-items: center; gap: 12px; }
+.wallet-row__addr {
+    flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-height: 44px; padding: 0 12px; border-radius: var(--r-md);
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-size: 14px; cursor: pointer;
+}
+
+/* "New deal": choosing "who writes the terms" */
+.choice-card {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px; border-radius: var(--r-lg);
+    background: var(--surface); border: 1px solid var(--line);
+    color: inherit; text-decoration: none;
+    transition: transform var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+}
+.choice-card:active { transform: scale(0.98); border-color: var(--line-strong); }
+.choice-card__body { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.choice-card__title { font-size: 16px; font-weight: 600; line-height: 22px; }
+.choice-card__text { font-size: 14px; line-height: 20px; color: var(--text-2); }
+.choice-card__chevron { color: var(--faint); flex-shrink: 0; margin-top: 10px; }

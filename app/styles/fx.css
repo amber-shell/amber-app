@@ -1,0 +1,292 @@
+/*
+  Shared soft animations and UI blocks; celebration - only "Funded" and "Deal completed".
+  Rules: short motion (<= 0.5 s), only on cards and icons - NOT on page wrappers (transform on
+  a wrapper makes it a containing block for position: fixed, and pinned bars would move together with it);
+  fill-mode backwards - no transform remains after the animation; with "reduce motion" movement is replaced
+  by fading in (see the end of the file and base.css).
+*/
+
+/* Staggered appearance from below: style={{ '--i': index }} sets the delay */
+.fx-rise { animation: fx-rise 420ms var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1)) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes fx-rise { from { opacity: 0; transform: translateY(10px); } }
+
+/* The icon "pops" */
+.fx-pop { animation: fx-pop 460ms cubic-bezier(0.3, 1.5, 0.5, 1) backwards; animation-delay: calc(var(--i, 0) * 60ms + 80ms); }
+@keyframes fx-pop { from { opacity: 0; transform: scale(0.6); } }
+
+/* "Breathes" - waiting for the other party's response */
+.fx-breathe { animation: fx-breathe 2.4s ease-in-out infinite; }
+@keyframes fx-breathe { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.92); opacity: 0.7; } }
+
+/* Light floating (the logo on onboarding) */
+.fx-float { animation: fx-float 4s ease-in-out infinite; }
+@keyframes fx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* Soft shine over the amber "next step" button - every few seconds, draws attention without blinking */
+.fx-shine { position: relative; overflow: hidden; }
+.fx-shine::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+    transform: translateX(-120%); animation: fx-shine 5s ease-in-out 1.2s infinite;
+}
+@keyframes fx-shine { 0%, 70% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+
+/* "How it works" steps: icons in circles, arrows between them */
+.steps-row { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: start; gap: 4px; }
+.steps-row__item { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; min-width: 0; }
+.steps-row__item .ui-icon-tile { width: 48px; height: 48px; border-radius: 16px; }
+.steps-row__label { font-size: 13px; line-height: 17px; color: var(--text-2); font-weight: 500; }
+.steps-row__arrow { color: var(--faint); margin-top: 14px; }
+
+/* Link row with an icon (e.g. "Service rules" on onboarding) */
+.nav-row {
+    display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: var(--r-md);
+    background: var(--surface); border: 1px solid var(--line); color: var(--text); text-align: left; cursor: pointer;
+    font: inherit;
+}
+.nav-row:active { background: var(--surface-2); }
+.nav-row__body { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.nav-row__title { font-size: 15px; font-weight: 600; }
+.nav-row__sub { font-size: 13px; color: var(--muted); }
+.nav-row__chevron { color: var(--faint); flex: none; }
+
+/* Benefit card on onboarding: icon + title + one line */
+.perk { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); }
+.perk .ui-icon-tile { width: 44px; height: 44px; border-radius: 14px; flex: none; }
+.perk__title { font-size: 15px; font-weight: 600; color: var(--text); }
+.perk__text { font-size: 13px; line-height: 18px; color: var(--muted); }
+
+/* Deal stage bar with icons (DealProgress): completed - filled with the tone, current - a ring and "breathing" */
+.stepper { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
+.stepper__item { display: flex; align-items: center; flex: 1; min-width: 0; }
+.stepper__item:first-child { flex: none; }
+.stepper__line { flex: 1; height: 2px; margin: 0 4px; border-radius: 1px; background: var(--track); }
+.stepper__node {
+    flex: none; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--surface-2); color: var(--faint); transition: background-color var(--dur-3) var(--ease), color var(--dur-3) var(--ease);
+}
+.stepper { --step-fg: var(--tone-amber); --step-bg: var(--tone-amber-bg); --step-line: var(--amber); }
+.stepper[data-tone="green"] { --step-fg: var(--tone-green); --step-bg: var(--tone-green-bg); --step-line: var(--tone-green); }
+.stepper[data-tone="red"] { --step-fg: var(--tone-red); --step-bg: var(--tone-red-bg); --step-line: var(--tone-red); }
+.stepper[data-tone="grey"] { --step-fg: var(--muted); --step-bg: var(--surface-3); --step-line: var(--faint); }
+.stepper__item[data-state="done"] .stepper__node { background: var(--step-bg); color: var(--step-fg); }
+.stepper__item[data-state="current"] .stepper__node { background: var(--step-bg); color: var(--step-fg); box-shadow: 0 0 0 2px var(--step-line); }
+.stepper__line[data-filled] { background: var(--step-line); }
+
+/* Small celebration (Celebrate): centered, above everything except sheets; a tap closes it */
+.celebrate {
+    position: fixed; inset: 0; z-index: 9400; display: flex; align-items: center; justify-content: center;
+    background: var(--overlay); animation: ui-fade-in var(--dur-2) var(--ease) both; padding: 24px;
+}
+.celebrate__card {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; max-width: 300px;
+    padding: 28px 24px 22px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+    animation: fx-pop 420ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.celebrate__burst { position: relative; width: 72px; height: 72px; margin-bottom: 8px; }
+.celebrate__check { position: relative; display: block; }
+.celebrate__circle { fill: var(--tone-green-bg); stroke: var(--tone-green); stroke-width: 2; stroke-dasharray: 151; stroke-dashoffset: 151;
+    animation: celebrate-draw 520ms ease-out 80ms forwards; }
+.celebrate__tick { fill: none; stroke: var(--tone-green); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 40; stroke-dashoffset: 40; animation: celebrate-draw 360ms ease-out 500ms forwards; }
+@keyframes celebrate-draw { to { stroke-dashoffset: 0; } }
+.celebrate__spark {
+    position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%;
+    background: var(--amber); opacity: 0; animation: celebrate-spark 900ms ease-out both;
+}
+.celebrate__spark:nth-child(3n) { background: var(--tone-gold); width: 5px; height: 5px; }
+@keyframes celebrate-spark {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); }
+}
+.celebrate__title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+.celebrate__text { font-size: 14px; line-height: 20px; color: var(--muted); }
+
+/* Escrow state under "What's next": icon + line */
+.next-escrow { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.next-escrow svg { color: var(--text-2); flex: none; }
+
+/* Missing icon tones (tone='blue' on "New deal" used to have no color) */
+.ui-icon-tile[data-tone="blue"] { --pill-bg: var(--tone-blue-bg); --pill-fg: var(--tone-blue); }
+.ui-icon-tile[data-tone="teal"] { --pill-bg: var(--tone-teal-bg); --pill-fg: var(--tone-teal); }
+
+/* "Reduce motion": fading instead of movement; waiting "breathes" with opacity, without scaling */
+@media (prefers-reduced-motion: reduce) {
+    .fx-rise, .fx-pop { animation-name: fx-fade; }
+    .fx-breathe { animation-name: fx-breathe-soft; }
+    .fx-float { animation: none; }
+    .fx-shine::after { display: none; }
+    .celebrate__spark { display: none; }
+    .celebrate__card { animation-name: fx-fade; }
+    .celebrate__circle, .celebrate__tick { animation: none; stroke-dashoffset: 0; }
+}
+@keyframes fx-fade { from { opacity: 0; } }
+@keyframes fx-breathe-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+/* ---------- Consent and deposit sheets ---------- */
+/* Large amount centered in the sheet */
+.sum-hero { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 2px; text-align: center; }
+.sum-hero__label { font-size: 13px; color: var(--muted); }
+/* Rows "icon - label - value" */
+.info-rows { display: flex; flex-direction: column; border-radius: var(--r-lg); background: var(--surface-2); padding: 4px 14px; }
+.info-row { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 14px; }
+.info-row + .info-row { border-top: 1px solid var(--line); }
+.info-row__icon { flex: none; color: var(--muted); }
+.info-row__label { color: var(--muted); flex: 1; min-width: 0; }
+.info-row__value { color: var(--text); text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.info-row[data-tone="green"] .info-row__icon, .info-row[data-tone="green"] .info-row__value { color: var(--tone-green); }
+.info-row[data-tone="red"] .info-row__icon, .info-row[data-tone="red"] .info-row__value { color: var(--tone-red); }
+/* Warning memo - a warm border */
+.ui-memo[data-tone="warning"] { background: var(--tone-amber-bg); box-shadow: inset 0 0 0 1px var(--tone-amber-line); }
+/* "Details" */
+.ui-more__toggle {
+    display: inline-flex; align-items: center; gap: 4px; padding: 6px 0; min-height: 32px; border: 0; background: none;
+    color: var(--amber-text); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.ui-more__chevron { transition: transform var(--dur-2) var(--ease); }
+.ui-more[data-open] .ui-more__chevron { transform: rotate(180deg); }
+.ui-more__body { display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 19px; color: var(--text-2);
+    animation: fx-fade var(--dur-2) var(--ease) backwards; }
+.ui-more__body p { margin: 0; }
+.ui-more__list { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+/* Terms fingerprint in one line */
+.terms-print { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.terms-print__label { flex: 1; }
+.terms-print__hash { color: var(--text-2); font-size: 12px; }
+/* Deposit diagram and state */
+.deposit-flow { padding: 4px 0; }
+.deposit-busy { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 14px; color: var(--text-2); }
+.deposit-done { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-lg);
+    background: var(--tone-green-bg); font-size: 14px; line-height: 20px; }
+.deposit-done .ui-icon-tile { flex: none; }
+.deposit-done b { color: var(--text); }
+.safety-line { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 18px; color: var(--muted); }
+.safety-line svg { flex: none; margin-top: 1px; color: var(--tone-green); }
+
+/* ---------- Create form and service card ---------- */
+/* Card header: icon in a tile + title */
+.section-head { display: flex; align-items: center; gap: 10px; min-height: 34px; }
+.section-head__icon.ui-icon-tile { width: 34px; height: 34px; border-radius: 11px; flex: none; }
+.section-head__title { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; color: var(--text); }
+/* "You pay" total */
+.pay-total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; }
+/* Four steps in a row (service card) */
+.steps-row--4 { grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 2px; }
+.steps-row--4 .ui-icon-tile { width: 42px; height: 42px; border-radius: 14px; }
+.steps-row--4 .steps-row__label { font-size: 12px; line-height: 15px; }
+.steps-row--4 .steps-row__arrow { margin-top: 13px; }
+/* Counter tiles */
+.stat-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.stat-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; border-radius: var(--r-md);
+    background: var(--surface-2); min-width: 0; }
+.stat-tile .ui-icon-tile { width: 28px; height: 28px; border-radius: 9px; }
+.stat-tile__value { font-size: 22px; line-height: 26px; color: var(--text); }
+.stat-tile__label { font-size: 12px; line-height: 15px; color: var(--muted); }
+
+/* ---------- Profile and wallet ---------- */
+.profile-hero { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 4px 0 12px; }
+.profile-hero .profile-head__name { margin-top: 8px; }
+.profile-hero__roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+.profile-id { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; }
+.profile-id > .muted { flex: 1; }
+.profile-id__btn { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border-radius: var(--r-md);
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+.profile-id__btn svg { color: var(--muted); }
+.wallet-verified { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--tone-green); }
+.wallet-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 6px 0 2px;
+    font-size: 14px; line-height: 20px; }
+.wallet-empty .ui-icon-tile { width: 60px; height: 60px; border-radius: 20px; }
+/* Vertical steps with icons (personal link page) */
+.vsteps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.vsteps__item { display: flex; align-items: center; gap: 12px; }
+.vsteps__item .ui-icon-tile { width: 36px; height: 36px; border-radius: 12px; flex: none; }
+.vsteps__text { font-size: 14px; line-height: 20px; color: var(--text-2); }
+
+/* ---------- "Deal passport" (GROW-05) ---------- */
+/* Switch: the whole row is tappable, the toggle itself on the right */
+.ui-switch-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 4px 0;
+    background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ui-switch-row:disabled { cursor: default; }
+.ui-switch-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ui-switch-row__label { font-size: 15px; line-height: 20px; color: var(--text); font-weight: 500; }
+.ui-switch-row__hint { font-size: 13px; line-height: 18px; color: var(--muted); }
+.ui-switch { flex: none; position: relative; width: 50px; height: 30px; border-radius: 15px; background: var(--track);
+    border: 1px solid var(--line-strong); transition: background-color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease); }
+.ui-switch__knob { position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 12px; background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform var(--dur-2) var(--ease); }
+.ui-switch[data-on='true'] { background: var(--amber); border-color: var(--amber); }
+.ui-switch[data-on='true'] .ui-switch__knob { transform: translateX(20px); }
+.ui-switch[data-busy='true'] { opacity: .6; }
+.ui-switch-row:focus-visible .ui-switch { outline: 2px solid var(--amber); outline-offset: 2px; }
+/* Passport tiles - two per row (there are four) */
+.passport-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.passport-tile__sub { color: var(--faint); }
+/* The other party's passport line in the deal header */
+.deal-passport { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; border-radius: var(--r-md);
+    background: var(--tone-green-bg); border: 1px solid var(--tone-green-line); color: var(--tone-green); text-decoration: none; }
+.deal-passport__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 13px; line-height: 18px; }
+.deal-passport__text .mono { color: var(--text); }
+.deal-passport__who { font-size: 12px; color: var(--text-2); }
+
+/* ---------- UX-05 "Practice deal" ---------- */
+/* Offer on home: an amber card with a soft "breathing" glow (does not go past the screen edge - box-shadow) */
+.tutorial-offer {
+    display: flex; flex-direction: column; gap: 12px;
+    border-color: var(--amber-line);
+    background: radial-gradient(120% 90% at 0% 0%, var(--amber-soft), transparent 70%), var(--surface);
+    animation: tutorial-glow 3.2s ease-in-out infinite;
+}
+@keyframes tutorial-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 174, 0, 0); }
+    50% { box-shadow: 0 0 22px 0 rgba(255, 174, 0, 0.28); }
+}
+.tutorial-offer__icon { width: 44px; height: 44px; border-radius: 14px; flex: none; }
+.tutorial-offer__title { font-size: 17px; font-weight: 650; line-height: 22px; }
+.tutorial-offer__text { font-size: 14px; line-height: 20px; color: var(--text-2); }
+.tutorial-offer__actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+
+/* Role choice: button cards (<button> has its own browser padding and font) */
+button.choice-card { width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.tutorial-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.tutorial-intro__icon { width: 56px; height: 56px; border-radius: 18px; }
+
+/* Hint at the top of the practice deal page */
+.coach { display: flex; flex-direction: column; gap: 10px; border-color: var(--amber-line); }
+.coach__badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--amber-text); }
+.coach__step { color: var(--muted); font-weight: 500; margin-left: 4px; }
+.coach__exit {
+    display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+    border-radius: 10px; border: 0; background: var(--surface-2); color: var(--text-2); cursor: pointer;
+}
+.coach__bar { height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+.coach__bar > span { display: block; height: 100%; border-radius: 2px; background: var(--amber); transition: width var(--dur-2, 0.3s) var(--ease); }
+.coach__body { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.coach__title { font-size: 16px; line-height: 21px; font-weight: 650; }
+.coach__text { font-size: 14px; line-height: 20px; color: var(--text-2); }
+.coach__msg {
+    display: flex; gap: 8px; align-items: flex-start; width: 100%; padding: 10px 12px; border-radius: 14px;
+    background: var(--surface-2); font-size: 14px; line-height: 19px;
+}
+.coach__msg > svg { color: var(--amber-text); margin-top: 2px; flex: none; }
+.coach__msg-from { font-size: 12px; color: var(--muted); }
+.coach__wait { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+
+/* The main button at the bottom "calls" to be pressed (practice deal only) */
+.tutorial-active .action-bar .ui-btn--primary { animation: tutorial-pulse 2s ease-in-out infinite; }
+@keyframes tutorial-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 174, 0, 0.45); }
+    50% { box-shadow: 0 0 0 7px rgba(255, 174, 0, 0); }
+}
+
+/* Summary */
+.tutorial-finish__hero { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 4px 0; }
+.tutorial-finish__hero .ui-icon-tile { width: 56px; height: 56px; border-radius: 18px; }
+.tutorial-learned { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.tutorial-learned li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 20px; }
+.tutorial-learned li > svg { color: var(--tone-green, #34C759); flex: none; margin-top: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .tutorial-offer { animation: none; box-shadow: 0 0 18px 0 rgba(255, 174, 0, 0.2); }
+    .tutorial-active .action-bar .ui-btn--primary { animation: none; box-shadow: 0 0 0 3px var(--amber-line); }
+}

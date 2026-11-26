@@ -1,0 +1,151 @@
+/* Deal page. Components - app/deal/*.jsx. */
+
+.deal-page { gap: 14px; padding-top: 22px; }
+/* Room for the pinned buttons at the bottom */
+.deal-page[data-has-actions="true"] { padding-bottom: calc(150px + var(--safe-bottom)); }
+
+/* ---------- Header ---------- */
+.deal-head { display: flex; flex-direction: column; gap: 10px; padding-bottom: 4px; }
+.deal-head__number { font-size: 13px; letter-spacing: 0.02em; }
+.deal-title { font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.deal-parties-line { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 13px; color: var(--muted); }
+.deal-party-name { color: var(--text); font-weight: 500; }
+
+/* ---------- Main card ---------- */
+.deal-hero__amount { margin-top: 4px; }
+.deal-hero__sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.deal-hero__payout { color: var(--text); }
+.deal-hero__foot { min-height: 32px; flex-wrap: wrap; }
+.deal-hero__deadline { font-size: 13px; color: var(--muted); gap: 8px; align-items: flex-start; }
+.deal-hero__deadline svg { flex: none; margin-top: 1px; }
+.deal-hero__deadline.is-urgent { color: var(--tone-red); }
+.deal-hero__left { color: var(--text); }
+.deal-hero__deadline.is-urgent .deal-hero__left { color: var(--tone-red); }
+.deal-hero__escrow {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 32px;
+    font-size: 13px; font-weight: 500; text-decoration: none; color: var(--amber-text);
+}
+/* Light by meaning: green - completed, red - dispute, no light - cancelled/refunded */
+.deal-hero[data-glow="green"] {
+    background: radial-gradient(130% 70% at 50% 128%, color-mix(in srgb, var(--tone-green) 45%, transparent) 0%, transparent 70%), var(--surface);
+    box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--tone-green) 55%, transparent);
+}
+.deal-hero[data-glow="red"] {
+    background: radial-gradient(130% 70% at 50% 128%, color-mix(in srgb, var(--tone-red) 40%, transparent) 0%, transparent 70%), var(--surface);
+    box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--tone-red) 55%, transparent);
+}
+.deal-hero[data-glow="none"] { background: var(--surface); box-shadow: none; }
+
+/* ---------- Stage bar ---------- */
+.deal-progress__head { margin-bottom: 10px; align-items: baseline; }
+.deal-progress__title { font-size: 15px; font-weight: 600; }
+.deal-progress__meta { font-size: 12px; text-align: right; }
+
+/* ---------- "What's next" ---------- */
+.next-card { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; }
+.next-card__main { display: flex; gap: 12px; align-items: flex-start; }
+.next-card__icon { width: 36px; height: 36px; border-radius: 12px; }
+.next-card__title { font-size: 15px; font-weight: 600; }
+.next-card__text { font-size: 14px; line-height: 20px; color: var(--muted); }
+.next-lines { display: flex; flex-direction: column; gap: 4px; padding-left: 48px; font-size: 13px; color: var(--text-2); }
+.next-note {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 10px 12px; border-radius: var(--r-md);
+    background: var(--surface-2); color: var(--text-2);
+    font-size: 13px; line-height: 19px;
+}
+[data-theme="light"] .next-note { background: var(--surface-2); }
+.next-note[data-tone="amber"] { background: var(--amber-soft); color: var(--text); }
+.next-note > svg { flex: none; margin-top: 2px; color: var(--muted); }
+.next-note[data-tone="amber"] > svg { color: var(--amber-text); }
+.next-note__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.next-person {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px; border-radius: var(--r-md);
+    background: var(--surface-2); color: inherit; text-decoration: none;
+}
+.next-person__name { font-size: 15px; font-weight: 600; }
+
+/* ---------- Tabs ---------- */
+.deal-tabs { display: flex; flex-direction: column; gap: 12px; }
+.tab-panel { display: flex; flex-direction: column; gap: 18px; padding: 4px 2px 0; animation: ui-fade-in var(--dur-2) var(--ease) both; }
+.terms-section { display: flex; flex-direction: column; gap: 8px; }
+.terms-text { font-size: 15px; line-height: 22px; color: var(--text-2); overflow-wrap: anywhere; }
+.num-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.num-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 21px; color: var(--text-2); overflow-wrap: anywhere; }
+.num-list__n { flex: none; min-width: 20px; font-size: 12px; color: var(--muted); padding-top: 2px; }
+.num-list--dots .num-list__n { font-size: 15px; padding-top: 0; }
+.money-table { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.money-table > div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; font-size: 14px; color: var(--text-2); border-bottom: 1px solid var(--line); }
+.money-table > div:last-child { border-bottom: 0; }
+.money-table > div > span:last-child { text-align: right; color: var(--text); }
+.money-table .is-total { font-weight: 600; color: var(--text); }
+.fingerprint {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; min-height: 48px; padding: 0 14px;
+    border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface);
+    color: var(--text-2); font-size: 13px; cursor: pointer;
+}
+
+/* ---------- Delivered work ---------- */
+.work-view { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
+.work-view--compact { padding: 10px 12px; gap: 8px; background: var(--surface-2); border: 0; border-radius: var(--r-md); margin-top: 4px; }
+.work-view__text { font-size: 14px; line-height: 21px; color: var(--text-2); overflow-wrap: anywhere; }
+.work-view__field { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.work-view__label { font-size: 12px; color: var(--muted); }
+
+/* ---------- Log ---------- */
+.tl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.tl__item { position: relative; display: flex; gap: 12px; padding-bottom: 16px; }
+.tl__item:last-child { padding-bottom: 0; }
+.tl__item::before { content: ''; position: absolute; left: 4px; top: 14px; bottom: 0; width: 1px; background: var(--line-strong); }
+.tl__item:last-child::before { display: none; }
+.tl__dot { flex: none; width: 9px; height: 9px; margin-top: 5px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 3px var(--amber-soft); }
+.tl__item[data-system] .tl__dot { background: var(--faint); box-shadow: 0 0 0 3px var(--surface-2); }
+.tl__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.tl__time { font-size: 12px; color: var(--muted); }
+.tl__text { font-size: 14px; line-height: 20px; color: var(--text-2); overflow-wrap: anywhere; }
+.tl__text b { color: var(--text); font-weight: 600; }
+.tl__note { font-size: 13px; color: var(--muted); }
+.tl__quote { font-size: 13px; line-height: 19px; color: var(--text-2); padding: 8px 10px; border-radius: var(--r-sm); background: var(--surface-2); overflow-wrap: anywhere; }
+
+/* ---------- Bottom buttons ---------- */
+.action-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 7000;
+    padding: 28px var(--gutter) calc(14px + var(--safe-bottom));
+    background: linear-gradient(to top, var(--bg) 72%, transparent);
+    pointer-events: none;
+    animation: ui-fade-in var(--dur-2) var(--ease) both;
+}
+.action-bar__inner { max-width: 468px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; pointer-events: auto; }
+.action-bar__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.action-bar__row.has-more { grid-template-columns: minmax(0, 1fr) 48px; }
+
+/* ---------- Deal sheets ---------- */
+.link-row { display: flex; gap: 4px; align-items: flex-start; }
+.link-row__inputs { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px; }
+.decision-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.decision-option {
+    display: flex; flex-direction: column; gap: 4px; align-items: flex-start; text-align: left;
+    min-height: 76px; padding: 14px; border-radius: var(--r-lg);
+    border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--text); cursor: pointer;
+    transition: border-color var(--dur-2) var(--ease), background-color var(--dur-2) var(--ease);
+}
+.decision-option[data-selected] { border-color: var(--amber-line); background: var(--amber-soft); }
+.decision-option__title { font-size: 15px; font-weight: 600; }
+.decision-option__sub { font-size: 13px; color: var(--muted); }
+
+/* ---------- DEV ---------- */
+.dev-card { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: var(--r-lg); border: 1px dashed var(--amber-line); color: var(--amber-text); }
+.dev-card__title { font-size: 13px; font-weight: 600; }
+.dev-card__hint { font-size: 12px; color: var(--muted); }
+.dev-card__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+
+/* SEC-11: warning to the executor before the deposit - noticeable, but not shouting */
+.antifraud {
+    display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-lg);
+    background: var(--tone-red-bg); border: 1px solid var(--tone-red-line);
+}
+.antifraud__icon { flex: none; color: var(--tone-red); margin-top: 1px; }
+.antifraud__title { color: var(--text); font-size: 15px; line-height: 20px; }
+.antifraud__text { color: var(--text-2); font-size: 14px; line-height: 20px; }
