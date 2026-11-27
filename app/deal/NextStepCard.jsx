@@ -6,6 +6,7 @@ import { ArrowRight, CircleCheck, Hourglass, MessageCircleQuestion, RotateCcw, S
     Lock, LockOpen, Undo2, Send, Ban } from 'lucide-react';
 import Spinner from '../ui/Spinner';
 import Avatar from '../ui/Avatar';
+import AnimatedEmoji from '../ui/AnimatedEmoji';
 import { chainOn, nextStep } from './flow';
 import { formatDateShort, personName } from '../lib/format';
 import { openTelegramLink } from '../lib/telegram';
@@ -84,6 +85,8 @@ export default function NextStepCard({ deal, now }) {
     const step = nextStep(deal, now);
     if (!step) return null;
     const Icon = TONE_ICON[step.tone] || ArrowRight;
+    // Waiting for the other party - an hourglass, an open dispute - scales; other steps keep the icon
+    const emoji = deal.status === 'disputed' ? 'scales' : step.tone === 'neutral' ? 'hourglass' : null;
     const req = deal.extension_request;
     const lastRevision = deal.revision_count
         ? [...(deal.events || [])].reverse().find((e) => e.action === 'revision') : null;
@@ -93,10 +96,12 @@ export default function NextStepCard({ deal, now }) {
     return (
         <section className='ui-card ui-card--compact next-card fx-rise' style={{ '--i': 2 }} aria-label={step.title}>
             <div className='next-card__main'>
-                <div className={`ui-icon-tile next-card__icon ${step.tone === 'neutral' ? 'fx-breathe' : 'fx-pop'}`}
-                    data-tone={step.tone} key={step.key}>
-                    <Icon size={18} aria-hidden='true' />
-                </div>
+                {emoji ? <AnimatedEmoji name={emoji} size={40} className='next-card__emoji' key={step.key} /> : (
+                    <div className={`ui-icon-tile next-card__icon ${step.tone === 'neutral' ? 'fx-breathe' : 'fx-pop'}`}
+                        data-tone={step.tone} key={step.key}>
+                        <Icon size={18} aria-hidden='true' />
+                    </div>
+                )}
                 <div className='stack' style={{ gap: 2, minWidth: 0 }}>
                     <span className='next-card__title'>{step.title}</span>
                     <span className='next-card__text'>{step.text}</span>

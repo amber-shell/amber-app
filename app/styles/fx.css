@@ -83,13 +83,8 @@
     padding: 28px 24px 22px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
     animation: fx-pop 420ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
 }
-.celebrate__burst { position: relative; width: 72px; height: 72px; margin-bottom: 8px; }
-.celebrate__check { position: relative; display: block; }
-.celebrate__circle { fill: var(--tone-green-bg); stroke: var(--tone-green); stroke-width: 2; stroke-dasharray: 151; stroke-dashoffset: 151;
-    animation: celebrate-draw 520ms ease-out 80ms forwards; }
-.celebrate__tick { fill: none; stroke: var(--tone-green); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
-    stroke-dasharray: 40; stroke-dashoffset: 40; animation: celebrate-draw 360ms ease-out 500ms forwards; }
-@keyframes celebrate-draw { to { stroke-dashoffset: 0; } }
+.celebrate__burst { position: relative; width: 96px; height: 96px; margin-bottom: 8px; }
+.celebrate__emoji { position: relative; }
 .celebrate__spark {
     position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%;
     background: var(--amber); opacity: 0; animation: celebrate-spark 900ms ease-out both;
@@ -119,7 +114,6 @@
     .fx-shine::after { display: none; }
     .celebrate__spark { display: none; }
     .celebrate__card { animation-name: fx-fade; }
-    .celebrate__circle, .celebrate__tick { animation: none; stroke-dashoffset: 0; }
 }
 @keyframes fx-fade { from { opacity: 0; } }
 @keyframes fx-breathe-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
@@ -241,7 +235,6 @@
     0%, 100% { box-shadow: 0 0 0 0 rgba(255, 174, 0, 0); }
     50% { box-shadow: 0 0 22px 0 rgba(255, 174, 0, 0.28); }
 }
-.tutorial-offer__icon { width: 44px; height: 44px; border-radius: 14px; flex: none; }
 .tutorial-offer__title { font-size: 17px; font-weight: 650; line-height: 22px; }
 .tutorial-offer__text { font-size: 14px; line-height: 20px; color: var(--text-2); }
 .tutorial-offer__actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
@@ -281,7 +274,6 @@ button.choice-card { width: 100%; text-align: left; font: inherit; cursor: point
 
 /* Summary */
 .tutorial-finish__hero { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 4px 0; }
-.tutorial-finish__hero .ui-icon-tile { width: 56px; height: 56px; border-radius: 18px; }
 .tutorial-learned { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .tutorial-learned li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 20px; }
 .tutorial-learned li > svg { color: var(--tone-green, #34C759); flex: none; margin-top: 2px; }
@@ -290,3 +282,17 @@ button.choice-card { width: 100%; text-align: left; font: inherit; cursor: point
     .tutorial-offer { animation: none; box-shadow: 0 0 18px 0 rgba(255, 174, 0, 0.2); }
     .tutorial-active .action-bar .ui-btn--primary { animation: none; box-shadow: 0 0 0 3px var(--amber-line); }
 }
+
+/* Animated emoji (ui/AnimatedEmoji): a fixed box, the Lottie SVG fades in when ready, the system glyph - only on error */
+.anim-emoji { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; line-height: 1; }
+.anim-emoji__player { position: absolute; inset: 0; opacity: 0; transition: opacity var(--dur-2) var(--ease); }
+.anim-emoji__player svg { display: block; }
+.anim-emoji[data-state="ready"] .anim-emoji__player { opacity: 1; }
+.anim-emoji__glyph { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+
+/* Where the emoji stand */
+.onboarding-brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.next-card__emoji { margin: -2px; }
+.antifraud__emoji { margin-top: -2px; }
+.lifeline-row { display: flex; align-items: center; gap: 12px; }
+.lifeline-row .ui-hint { flex: 1; }

@@ -2,7 +2,7 @@
 // List of my deals: "Active / Closed" tabs, those where it is my turn on top.
 // "Services" - my services by link: status, orders awaiting confirmation; the tab is shown if there are services.
 import { useEffect, useState } from 'react';
-import { Archive, BriefcaseBusiness, Store } from 'lucide-react';
+import { Store } from 'lucide-react';
 import Tabs from '../ui/Tabs';
 import Button from '../ui/Button';
 import EmptyState from '../ui/EmptyState';
@@ -57,9 +57,9 @@ export default function MyDeals() {
                 <SkeletonCard lines={4} />
             ) : list.length === 0 ? (
                 tab === 'active'
-                    ? <EmptyState icon={BriefcaseBusiness} title={t('deals.emptyActive')}
+                    ? <EmptyState emoji='seedling' title={t('deals.emptyActive')}
                         action={<Button href='/createdeal'>{t('home.createFirst')}</Button>}>{t('deals.emptyActiveText')}</EmptyState>
-                    : <EmptyState icon={Archive} title={t('deals.emptyClosed')}>{t('deals.emptyClosedText')}</EmptyState>
+                    : <EmptyState emoji='seedling' title={t('deals.emptyClosed')}>{t('deals.emptyClosedText')}</EmptyState>
             ) : (
                 <div className='ui-list'>
                     {list.map((d) => <DealRow key={d.id} deal={d} attention={tab === 'active' ? attentionFor(d, now) : null} />)}

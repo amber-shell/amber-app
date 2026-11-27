@@ -10,7 +10,7 @@
 // the amount total is large + a fee line, calculation details - under "Details"; cards appear one after another.
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Ban, Copy, Send, CircleCheck, Check, Wallet, X as XIcon, Users, PenLine, FileText, ListChecks,
+import { Ban, Copy, Send, Check, Wallet, X as XIcon, Users, PenLine, FileText, ListChecks,
     ClipboardCheck, Coins, Gauge, UserRound, CopyPlus, Percent } from 'lucide-react';
 import Field from '../ui/Field';
 import Button from '../ui/Button';
@@ -32,6 +32,7 @@ import { hasLink } from '../lib/links';
 import { useMe } from '../providers/MeProvider';
 import AttachmentPicker from './AttachmentPicker';
 import ListEditor from './ListEditor';
+import AnimatedEmoji, { preloadEmoji } from '../ui/AnimatedEmoji';
 import { t, tl } from '../i18n';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
@@ -120,6 +121,8 @@ export default function CreateForm({ mode = 'deal' }) {
     const [sending, setSending] = useState(false);
     const [created, setCreated] = useState(null);   // deal: { id, number, share_link }; service: { id, code, link }
     const [copied, setCopied] = useState(false);
+    // The "created" sheet shows the hatching chick - warm it up while the form is being filled
+    useEffect(() => { preloadEmoji('chick'); }, []);
 
     const amountClean = amount.trim().replace(',', '.');
     const preview = payoutPreview(amountClean);
@@ -415,9 +418,7 @@ export default function CreateForm({ mode = 'deal' }) {
             )}>
                 {created && (
                     <div className='created-box'>
-                        <span className='ui-icon-tile fx-pop' data-tone='green' style={{ width: 52, height: 52, borderRadius: 16 }}>
-                            <CircleCheck size={26} aria-hidden='true' />
-                        </span>
+                        <AnimatedEmoji name='chick' size={88} />
                         {!service && <span className='mono muted'>{created.number}</span>}
                         <p className='text-2' style={{ fontSize: 15, lineHeight: '22px' }}>
                             {service ? t('service.createdText')

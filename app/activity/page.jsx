@@ -3,7 +3,6 @@
 // GET /api/activity, newest first, grouped by day. Refreshes itself on the deal_updated event.
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Activity as ActivityIcon } from 'lucide-react';
 import Button from '../ui/Button';
 import EmptyState from '../ui/EmptyState';
 import { SkeletonCard } from '../ui/Skeleton';
@@ -86,7 +85,7 @@ export default function Activity() {
                 <span className='muted' style={{ fontSize: 14 }}>{t('activity.subtitle')}</span>
             </div>
             {events === null ? <SkeletonCard lines={5} /> : events.length === 0 ? (
-                <EmptyState icon={ActivityIcon} title={t('activity.empty')}>{t('activity.emptyText')}</EmptyState>
+                <EmptyState emoji='seedling' title={t('activity.empty')}>{t('activity.emptyText')}</EmptyState>
             ) : (
                 <>
                     {groups.map((g) => (

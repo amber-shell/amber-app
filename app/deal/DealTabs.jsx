@@ -8,6 +8,7 @@ import Sheet from '../ui/Sheet';
 import HelpTip from '../ui/HelpTip';
 import Button from '../ui/Button';
 import EmptyState from '../ui/EmptyState';
+import AnimatedEmoji from '../ui/AnimatedEmoji';
 import Timeline from './Timeline';
 import WorkView from './WorkView';
 import { submissions } from './flow';
@@ -89,7 +90,10 @@ function EmergencySection({ deal }) {
                 <span className='mono'>{deal.escrow_address.slice(0, 14)}…{deal.escrow_address.slice(-10)}</span>
                 {copied ? <Check size={15} aria-hidden='true' /> : <Copy size={15} aria-hidden='true' />}
             </button>
-            <span className='ui-hint'>{t('deal.lifeline.hint')}</span>
+            <div className='lifeline-row'>
+                <AnimatedEmoji name='lifebuoy' size={48} />
+                <span className='ui-hint'>{t('deal.lifeline.hint')}</span>
+            </div>
             {link && (
                 <a className='ui-link' href={link}
                     onClick={(e) => { e.preventDefault(); openExternalLink(link); }}>{t('deal.lifeline.open')}</a>

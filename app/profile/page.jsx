@@ -27,6 +27,14 @@ import { personName } from '../lib/format';
 import { getLanguage, t } from '../i18n';
 import { termsRules } from '../lib/terms';
 
+// Attribution required by CC BY 4.0 for Noto Animated Emoji (ui/AnimatedEmoji, public/emoji/)
+const EMOJI_SOURCE = 'https://googlefonts.github.io/noto-emoji-animation/';
+const EMOJI_LICENSE = 'https://creativecommons.org/licenses/by/4.0/';
+
+function ExtLink({ href, children }) {
+    return <a className='ui-link' href={href} onClick={(e) => { e.preventDefault(); openExternalLink(href); }}>{children}</a>;
+}
+
 function LinkRow({ href, icon: Icon, tone = 'neutral', title, sub, badge }) {
     return (
         <Link href={href} className='ui-list__row' onClick={() => haptic.select()}>
@@ -156,6 +164,10 @@ export default function Profile() {
                         </button>
                     )}
                 </div>
+                <span className='ui-hint'>
+                    {t('profile.emojiCredit')} <ExtLink href={EMOJI_SOURCE}>{t('profile.emojiSource')}</ExtLink>
+                    {', '}<ExtLink href={EMOJI_LICENSE}>{t('profile.emojiLicense')}</ExtLink>
+                </span>
             </section>
 
             <Sheet open={termsOpen} onClose={() => setTermsOpen(false)} title={t('profile.terms')}>

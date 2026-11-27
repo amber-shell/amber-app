@@ -17,6 +17,7 @@ import { attentionFor } from './deal/attention';
 import { ESCROW_STATUSES, sumAmounts, useMyDeals } from './deal/useMyDeals';
 import { useMe } from './providers/MeProvider';
 import TutorialOffer from './tutorial/TutorialOffer';
+import AnimatedEmoji from './ui/AnimatedEmoji';
 import { useNow } from './lib/format';
 import { haptic } from './lib/telegram';
 import { t } from './i18n';
@@ -76,6 +77,7 @@ const FIRST_STEPS = [[FilePen, 'amber'], [Wallet, 'indigo'], [BadgeCheck, 'green
 function FirstDeal() {
     return (
         <section className='ui-card ui-card--hero first-deal fx-rise' style={{ '--i': 1 }}>
+            <AnimatedEmoji name='handshake' size={72} />
             <div className='row-between' style={{ alignItems: 'flex-start' }}>
                 <div className='stack' style={{ gap: 4 }}>
                     <h2 className='first-deal__title'>{t('home.emptyTitle')}</h2>

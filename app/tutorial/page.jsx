@@ -25,6 +25,7 @@ import Sheet from '../ui/Sheet';
 import Button from '../ui/Button';
 import Memo from '../ui/Memo';
 import Spinner from '../ui/Spinner';
+import AnimatedEmoji from '../ui/AnimatedEmoji';
 import { InfoRow, InfoRows, SumHero } from '../ui/InfoRows';
 import { useMe } from '../providers/MeProvider';
 import { applyUser, botMove, coachKey, createDemoDeal, demoActions, stageOf, stepIndex } from './engine';
@@ -175,7 +176,7 @@ function FinishSheet({ open, onClose, role, onOther, onHome }) {
             </>
         )}>
             <div className='tutorial-finish__hero'>
-                <span className='ui-icon-tile fx-pop' data-tone='green'><PartyPopper size={26} aria-hidden='true' /></span>
+                <AnimatedEmoji name='party' size={96} />
                 <span className='muted' style={{ fontSize: 15, lineHeight: '22px', textAlign: 'center' }}>{t('tutorial.finish.text')}</span>
             </div>
             <ul className='tutorial-learned'>

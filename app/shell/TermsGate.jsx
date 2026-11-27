@@ -12,6 +12,7 @@ import { getTelegramInitData } from '../utils/telegram';
 import { haptic } from '../lib/telegram';
 import Button from '../ui/Button';
 import Logo from '../ui/Logo';
+import AnimatedEmoji from '../ui/AnimatedEmoji';
 import { t } from '../i18n';
 import { termsRules } from '../lib/terms';
 
@@ -74,7 +75,10 @@ export default function TermsGate() {
         <div className='ui-onboarding' role='dialog' aria-modal='true' aria-labelledby='onboarding-title'>
             <div className='ui-onboarding__inner'>
                 <div className='ui-onboarding__hero fx-rise'>
-                    <span className='fx-float' style={{ display: 'inline-flex' }}><Logo height={34} /></span>
+                    <div className='onboarding-brand'>
+                        <Logo height={34} />
+                        <AnimatedEmoji name='wave' size={72} />
+                    </div>
                     <h1 className='ui-onboarding__title' id='onboarding-title' style={{ margin: 0 }}>{t('onboarding.title')}</h1>
                     <p className='muted' style={{ margin: 0, fontSize: 15, lineHeight: '22px' }}>{t('onboarding.subtitle')}</p>
                 </div>
