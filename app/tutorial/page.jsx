@@ -57,7 +57,7 @@ function RoleChoice({ onPick }) {
     return (
         <div className='page create-page'>
             <div className='tutorial-intro fx-rise'>
-                <span className='ui-icon-tile tutorial-intro__icon fx-float' data-tone='amber'><GraduationCap size={28} aria-hidden='true' /></span>
+                <AnimatedEmoji name='graduation' size={88} />
                 <h1 className='page-title' style={{ margin: 0 }}>{t('tutorial.title')}</h1>
                 <span className='muted' style={{ fontSize: 15, lineHeight: '22px' }}>{t('tutorial.subtitle')}</span>
             </div>

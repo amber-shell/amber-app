@@ -242,7 +242,6 @@
 /* Role choice: button cards (<button> has its own browser padding and font) */
 button.choice-card { width: 100%; text-align: left; font: inherit; cursor: pointer; }
 .tutorial-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.tutorial-intro__icon { width: 56px; height: 56px; border-radius: 18px; }
 
 /* Hint at the top of the practice deal page */
 .coach { display: flex; flex-direction: column; gap: 10px; border-color: var(--amber-line); }
